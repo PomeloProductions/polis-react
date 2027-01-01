@@ -41,26 +41,22 @@ jobs:
               - '.github/workflows/**'
 
   type-check:
-    name: TypeScript (Node ${{ matrix.node }})
+    name: TypeScript
     needs: changes
     # Skip on draft PRs to save minutes; runs on ready-for-review, push, and
     # non-PR events (github.event.pull_request is null → not draft).
     if: ${{ (needs.changes.outputs.src == 'true' || needs.changes.outputs.workflows == 'true') && github.event.pull_request.draft == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [20]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js ${{ matrix.node }}
+      - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version-file: .node-version
           cache: npm
 
       - name: Install dependencies
@@ -80,26 +76,22 @@ jobs:
         run: npm run lint
 
   test:
-    name: Jest (Node ${{ matrix.node }})
+    name: Jest
     needs: changes
     # Skip on draft PRs to save minutes; runs on ready-for-review, push, and
     # non-PR events (github.event.pull_request is null → not draft).
     if: ${{ (needs.changes.outputs.src == 'true' || needs.changes.outputs.workflows == 'true') && github.event.pull_request.draft == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [20]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node.js ${{ matrix.node }}
+      - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version-file: .node-version
           cache: npm
 
       - name: Install dependencies

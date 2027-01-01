@@ -10,6 +10,14 @@
   * `DynamicPage` container sizing now comes from `defaultPageTypeRegistry.resolveContainerSize(page.page_type)` instead of the hard-coded `dashboard`/default check.
   * `PageRenderer` and `PageSettingsPanel` gained an optional `onRefresh?: () => void | Promise<void>` prop, replacing the removed `TodoContext.silentRefresh()` call after reorder / add / remove.
 
+## [0.9.1](https://github.com/PomeloProductions/polis-react/compare/v0.9.0...v0.9.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** Update dependency sass to v2 ([b66f6f1](https://github.com/PomeloProductions/polis-react/commit/b66f6f1c1419a49ed426acbcdb2cb7004fa37ccf))
+* **deps:** Update dependency sass to v2 ([69954fa](https://github.com/PomeloProductions/polis-react/commit/69954fa9054afc2400389488eee5d61fa4b6ebd9))
+
 ## [0.9.0](https://github.com/PomeloProductions/polis-react/compare/v0.8.0...v0.9.0) (2026-11-06)
 
 
